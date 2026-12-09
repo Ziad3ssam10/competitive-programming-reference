@@ -88,3 +88,31 @@ int32_t main() {
   return 0;
 }
 ```
+
+
+###  Max , MIN
+```cpp
+struct FenwickTreeMax {
+    vector<int> bit;
+    int n;
+    const int NEG_INF = INT_MIN;
+
+    FenwickTreeMax(int n) {
+        this->n = n;
+        bit.assign(n, -1);
+    }
+
+    void update(int idx, int val) {
+        for (; idx < n; idx = idx | (idx + 1)) {
+            bit[idx] = max(bit[idx], val);
+        }
+    }
+
+    int query(int r) {
+        int res = -1;
+        for (; r >= 0; r = (r & (r + 1)) - 1) {
+            res = max(res, bit[r]);
+        }
+        return res;
+    }
+};``` 
